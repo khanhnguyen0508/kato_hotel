@@ -1,0 +1,27 @@
+﻿using hotelWeb.Model.Data;
+using Microsoft.EntityFrameworkCore;
+
+namespace hotelWeb.Model.Context
+{
+    public class AppDbContext : DbContext
+    {
+        public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
+
+        public DbSet<User> Users { get; set; }
+        public DbSet<Role> Roles { get; set; }
+        public DbSet<Room> Rooms { get; set; }
+        public DbSet<RoomType> RoomTypes { get; set; }
+        public DbSet<Service> Services { get; set; }
+        public DbSet<Booking> Bookings { get; set; }
+        public DbSet<BookingService> BookingServices { get; set; }
+        public DbSet<Order> Orderings { get; set; }
+
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+            modelBuilder.Entity<BookingService>()
+                .HasKey(bs => new { bs.BookingId, bs.ServiceId });
+        }
+    }
+}
